@@ -1,0 +1,4 @@
+1:"$Sreact.fragment"
+2:I[79817,["/juegos/two-dots/_next/static/chunks/3d08095907d68312.js"],"default"]
+3:I[69933,["/juegos/two-dots/_next/static/chunks/3d08095907d68312.js"],"default"]
+0:{"buildId":"mMtoP7xjgk6VdzEa6lZ3-","rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"loading":null,"isPartial":false}

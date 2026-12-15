@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugar Ski Free, proyecto de Guadalupe Apesteguia</title>
+<link rel="icon" href="../../assets/g-ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d0b0a; color: #f3f0ea; font-family: "DM Sans", system-ui, sans-serif; }
+  a { color: #e8e3db; }
+  :focus-visible { outline: 2px solid #e1ccb2; outline-offset: 6px; }
+  .mono { font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .bar { max-width: 1040px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .bar a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 60px; }
+  h1 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(64px, 8vw, 104px); line-height: 1; margin: 0; color: #e8e3db; }
+  .lead { color: #c9c3ba; margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 620px; }
+  .cabinet { margin-top: 28px; background: #2e1d14; border-radius: 24px; padding: 28px; box-shadow: inset 0 0 0 2px #4a3022; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .screen-wrap { flex: 0 1 800px; min-width: 0; max-width: 100%; overflow: auto; box-shadow: 0 16px 34px rgba(0,0,0,.5); background: #000; }
+  /* La pantalla del juego mide 800×600. En celulares se achica para que entre entera;
+     en la compu no, porque achicada CheerpJ ubica mal los clics. */
+  #pantalla { width: 800px; height: 600px; background: #000; position: relative; transform-origin: 0 0; }
+  #estado { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #e8e3db; text-align: center; padding: 24px; }
+  #estado button { min-height: 48px; padding: 0 28px; font: 500 16px "DM Sans", sans-serif; background: #f3f0ea; color: #141210; border: 0; cursor: pointer; }
+  #estado button:hover { background: #e1ccb2; }
+  .keys { flex: 1 1 180px; min-width: 0; background: #f3f0ea; color: #141210; padding: 22px; transform: rotate(1deg); }
+  .keys .mono { color: #5e5852; }
+  .keys dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; font-size: 15px; }
+  .keys dt { font-family: "DM Mono", monospace; border: 1.5px solid #141210; border-radius: 6px; padding: 2px 8px; text-align: center; min-width: 36px; }
+  .keys dd { margin: 0; align-self: center; }
+  .keys p { font-size: 14px; line-height: 1.55; color: #3d3833; margin: 16px 0 0; }
+  .note { color: #9a958e; font-size: 14px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mono" href="../../proyecto-ski-free.html">← volver al proyecto</a>
+  <a class="mono" href="../../index.html#proyectos">todos los proyectos</a>
+</header>
+<main>
+  <h1>Ski Free</h1>
+  <p class="lead">El juego original en Java, corriendo en tu navegador. La primera vez tarda unos segundos en cargar.</p>
+  <div class="cabinet">
+    <div class="screen-wrap">
+      <div id="pantalla">
+        <div id="estado">
+          <button type="button" id="jugar">Empezar a jugar</button>
+          <span class="mono" id="msg">necesitás un teclado</span>
+        </div>
+      </div>
+    </div>
+    <div class="keys">
+      <div class="mono">controles</div>
+      <dl>
+        <dt>A</dt><dd>izquierda</dd>
+        <dt>D</dt><dd>derecha</dd>
+        <dt>S</dt><dd>bajar recto</dd>
+        <dt>W</dt><dd>saltar</dd>
+        <dt>␣</dt><dd>bola de nieve</dd>
+      </dl>
+      <p>Hacé clic sobre el juego antes de usar el teclado. Llegá a la bandera a cuadros y anotate en el ranking.</p>
+    </div>
+  </div>
+  <p class="note">Proyecto de la facultad (TdP 2025), hecho en equipo. Corre con CheerpJ, que ejecuta Java dentro de la página.</p>
+</main>
+<script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+<script>
+  const wrap = document.querySelector('.screen-wrap'), pant = document.getElementById('pantalla');
+  function ajustar() {
+    if (matchMedia('(pointer: fine)').matches) return;
+    const k = Math.min(1, wrap.clientWidth / 800);
+    pant.style.transform = k < 1 ? `scale(${k})` : '';
+    wrap.style.height = (600 * k) + 'px';
+  }
+  new ResizeObserver(ajustar).observe(wrap);
+  ajustar();
+  const btn = document.getElementById('jugar'), msg = document.getElementById('msg');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; btn.textContent = 'Cargando…'; msg.textContent = 'preparando java';
+    try {
+      await cheerpjInit({ version: 8 });
+      const pantalla = document.getElementById('pantalla');
+      document.getElementById('estado').remove();
+      cheerpjCreateDisplay(800, 600, pantalla);
+      // /app/ es la raíz del sitio para CheerpJ
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      await cheerpjRunJar('/app' + dir + 'skifree.jar');
+    } catch (e) {
+      console.error(e);
+      btn.disabled = false; btn.textContent = 'Probar de nuevo';
+      msg.textContent = 'no se pudo cargar el juego';
+    }
+  });
+</script>
+</body>
+</html>

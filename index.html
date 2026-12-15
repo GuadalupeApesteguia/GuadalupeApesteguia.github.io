@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guadalupe Apesteguia, portfolio</title>
+<meta name="description" content="Portfolio de Guadalupe Apesteguia: sitios web y proyectos de programación.">
+<link rel="icon" href="assets/g-ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0b0a;
+    --binder: #dcd7cf;
+    --paper: #f3f0ea;
+    --paper-2: #fbfaf7;
+    --ink: #141210;
+    --graphite: #8c8780;
+    --muted: #5e5852;
+    --sand: #e1ccb2;
+    --wine: #6e1218;
+    --script: "Pinyon Script", cursive;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--ink); } a:hover { color: var(--wine); }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 6px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .leo { background: #6b4a32 url(assets/scrap/leopard.jpg) center / 560px; }
+  .pin { position: absolute; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); pointer-events: none; z-index: 3; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; font: 500 14px var(--sans); text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer; background: transparent; color: var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--wine); border-color: var(--wine); color: var(--paper); }
+  .ring { width: 36px; height: 11px; border-radius: 8px; background: linear-gradient(#f4f4f4, #9c9c9c 55%, #e9e9e9); box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+  .rings { width: 56px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 30px 0; margin-left: -22px; flex: none; }
+  .script { font-family: var(--script); font-weight: 400; }
+
+  .tab { text-decoration: none; writing-mode: vertical-rl; padding: 18px 10px; border: 0; border-radius: 0 10px 10px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--ink); box-shadow: 4px 4px 10px rgba(0,0,0,.25); cursor: pointer; transition: transform .25s; }
+  .tab:hover { transform: translateX(6px); color: inherit; }
+  .tab.t1 { background: var(--paper); } .tab.t2 { background: var(--sand); } .tab.t3 { background: var(--wine); color: var(--paper); } .tab.t4 { background: var(--ink); color: var(--paper); }
+
+  /* HERO */
+  .hero { padding: clamp(48px, 9vh, 96px) 24px 88px; }
+  .hero-binder { position: relative; max-width: 980px; margin: 0 auto; background: var(--binder); border-radius: 18px; padding: 30px 0 40px; display: flex; }
+  .hero-inner { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px; padding: 0 44px 0 18px; }
+  .hero-main { flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .hero-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #4a4540; }
+  .hero-sheet { position: relative; background: var(--paper); border-radius: 4px; padding: 30px 34px 34px; box-shadow: 0 18px 40px rgba(0,0,0,.12); margin-top: 12px; }
+  .hero-sheet h1 { margin: 0; font-size: clamp(84px, 11vw, 136px); line-height: .95; color: var(--graphite); }
+  .hero-sheet p { margin: 14px 0 0; font-size: 18px; line-height: 1.5; max-width: 440px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .hero-side { flex: 1 1 220px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 24px; }
+  .polaroid { position: relative; background: var(--paper-2); padding: 12px 12px 42px; width: 176px; transform: rotate(4deg); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
+  .polaroid .g { height: 168px; background: #e9e7e3; display: grid; place-items: center; }
+  .polaroid .g img { width: 62%; }
+  .note { width: 190px; padding: 16px 18px 20px; transform: rotate(-3deg); box-shadow: 0 12px 24px rgba(0,0,0,.25); color: var(--paper-2); }
+  .note .script { font-size: 31px; line-height: 1.05; margin-top: 6px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .side-tabs { position: absolute; right: -36px; top: 90px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* INDEX */
+  .index { padding: 16px 24px 120px; }
+  .index-grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .index a { text-decoration: none; display: flex; align-items: center; gap: 16px; border-top: 1px solid #3a3632; padding-top: 22px; transition: transform .25s; }
+  .index a:hover { transform: translateY(-4px); }
+  .nums { display: flex; } .nums img { height: 56px; width: auto; }
+  .index .script { font-size: 36px; color: #e8e3db; }
+
+  /* PROJECTS */
+  .projects { position: relative; padding: 24px 24px 150px; }
+  .wrap { max-width: 940px; margin: 0 auto; }
+  .projects-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .projects h2, .contact h2 { margin: 0; font-size: clamp(80px, 10vw, 124px); line-height: 1; color: #9a958e; }
+  .projects-head p { margin: 8px 0 0; max-width: 400px; font-size: 16px; line-height: 1.55; color: #c9c3ba; }
+  .projects-head .count { display: flex; align-items: center; gap: 12px; color: #c9c3ba; }
+  .projects-head .count img { height: 68px; width: auto; }
+  .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-left: auto; margin-right: auto; gap: 32px; margin-top: 48px; align-items: end; }
+  .folder { display: block; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; position: relative; transition: transform .35s ease; }
+  .folder:hover, .folder:focus-visible { transform: translateY(-12px) rotate(-1.5deg); }
+  .folder > img { width: 100%; }
+  .folder .label { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%) rotate(-2deg); background: var(--paper); padding: 10px 16px; min-width: 160px; box-shadow: 0 6px 14px rgba(0,0,0,.35); text-align: center; color: var(--ink); }
+  .folder:nth-child(even) .label { transform: translateX(-50%) rotate(2deg); }
+  .folder .label .script { display: block; font-size: 28px; line-height: 1.1; }
+  .folder .label .mono { display: block; font-size: 11px; letter-spacing: .08em; margin-top: 4px; }
+
+  /* ABOUT */
+  .about { position: relative; padding: 100px 24px; }
+  .about-book { position: relative; max-width: 960px; margin: 0 auto; background: var(--paper); border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.35); display: flex; }
+  .about-book .rings { width: 56px; }
+  .about-inner { flex: 1 1 auto; min-width: 0; padding: 36px 40px 44px 22px; display: flex; flex-wrap: wrap; gap: 36px; }
+  .about-left { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .about-left h2 { margin: 0; font-size: clamp(76px, 9vw, 108px); line-height: 1; color: var(--graphite); }
+  .bio { position: relative; background: var(--sand); padding: 66px 30px 30px; transform: rotate(-1.5deg); box-shadow: 0 10px 22px rgba(0,0,0,.12); }
+  .bio svg { position: absolute; top: -26px; left: 40px; }
+  .bio p { margin: 0; font-size: 16px; line-height: 1.6; } .bio p + p { margin-top: 14px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pair > div { padding: 22px; }
+  .pair .dark { background: var(--ink); color: var(--paper); }
+  .pair .dark .mono { color: #c9c3ba; }
+  .pair .light { background: var(--paper-2); border: 1px solid #d8d2c8; }
+  .pair .mono { font-size: 11px; color: var(--muted); }
+  .pair p { margin: 10px 0 0; font-size: 14px; line-height: 1.6; }
+  .about-right { flex: 1 1 320px; min-width: 0; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; align-content: start; padding-top: 18px; }
+  .about-right h3 { margin: 0 0 8px; font-size: 19px; }
+  .about-right .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .about-right .tag + b { display: block; font-size: 16px; line-height: 1.45; }
+  .about-right .list { font-size: 14px; line-height: 1.75; }
+
+  /* CONTACT */
+  .contact { position: relative; background: var(--paper); padding: 100px 24px 50px; overflow: hidden; }
+  .contact-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between; }
+  .contact-grid > :first-child { flex: 1 1 440px; min-width: 0; }
+  .contact h2 { color: var(--ink); margin-top: 6px; }
+  .contact .mail { display: inline-block; margin-top: 18px; font-size: clamp(17px, 2.4vw, 24px); text-underline-offset: 6px; word-break: break-all; }
+  .seal-wrap { flex: 0 1 340px; position: relative; display: flex; justify-content: center; }
+  .sticker-10 { width: 300px; transform: rotate(-5deg); filter: drop-shadow(0 12px 18px rgba(0,0,0,.28)); }
+  .footer-line { margin: 72px auto 0; border-top: 1px solid #d0c9be; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); }
+
+
+  @media (max-width: 760px) {
+    .folders { grid-template-columns: minmax(0, 340px); justify-content: center; }
+    .rings, .side-tabs { display: none; }
+    .hero-inner { padding: 0 20px; }
+    .hero-sheet { padding: 32px 24px; }
+    .hero-sheet p { font-size: 19px; }
+    .about-inner { padding: 32px 22px; }
+    .about-right, .pair { grid-template-columns: 1fr; }
+    .sticker-10 { width: 250px; }
+    .hero-side { flex-direction: row; justify-content: center; align-items: flex-start; gap: 18px; padding: 8px 0 12px; }
+    .polaroid { width: 138px; padding: 9px 9px 30px; }
+    .polaroid .g { height: 124px; }
+    .note { width: 150px; padding: 12px 14px 16px; margin-top: 24px; }
+    .note .script { font-size: 24px; }
+    .hero-sheet h1 { font-size: 76px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<link rel="stylesheet" href="assets/anim.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-binder">
+    <div class="rings" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-main">
+        <div class="hero-meta mono"><span>portfolio personal · desarrollo web</span><span>Bahía Blanca, AR</span></div>
+        <div class="hero-sheet">
+          <img class="pin" src="assets/scrap/eight-ball.png" alt="" style="width: 69px; top: -38px; right: 40px; transform: rotate(14deg)">
+          <h1 class="script">Portfolio</h1>
+          <p>Hola, soy <strong>Guadalupe Apesteguia</strong>. Estudio Ingeniería en Sistemas de Información y hago webs lindas y simples de usar.</p>
+          <div class="actions">
+            <a class="btn solid" href="#proyectos">Ver proyectos</a>
+            <a class="btn" href="#contacto">Escribime</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="polaroid">
+          <img class="pin" src="assets/scrap/bow.png" alt="" style="width: 86px; top: -50px; left: 60px; transform: rotate(-8deg)">
+          <div class="g"><img src="assets/g-ink.png" alt="Logo: una G en caligrafía"></div>
+        </div>
+        <div class="note leo">
+          <div class="mono" style="font-size: 11px">nota</div>
+          <div class="script">problemas reales, webs simples</div>
+        </div>
+        <img class="pin" src="assets/scrap/cat.png" alt="" style="width: 81px; right: -8px; bottom: -40px; transform: rotate(6deg)">
+      </div>
+    </div>
+    <nav class="side-tabs" aria-label="Secciones">
+      <a class="tab t1" href="#proyectos">proyectos</a>
+      <a class="tab t2" href="#about">sobre mí</a>
+      <a class="tab t3" href="#contacto">contacto</a>
+    </nav>
+    <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 94px; left: 14px; bottom: -48px; transform: rotate(-12deg)">
+  </div>
+</section>
+
+<!-- INDEX -->
+<nav class="index" aria-label="Índice">
+  <div class="index-grid">
+    <a href="#proyectos"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n1.png" alt="1"></span><span class="script">Proyectos</span></a>
+    <a href="#about"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n2.png" alt="2"></span><span class="script">Sobre mí</span></a>
+    <a href="#contacto"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n3.png" alt="3"></span><span class="script">Contacto</span></a>
+  </div>
+</nav>
+
+<!-- PROJECTS -->
+<section id="proyectos" class="projects">
+  <div class="wrap">
+    <div class="projects-head">
+      <div>
+        <h2 class="script">Proyectos</h2>
+        <p>Cada carpeta es un proyecto. Abrila para ver capturas, qué hice y con qué tecnologías.</p>
+      </div>
+      <div class="count mono"><img src="assets/scrap/n4.png" alt="4"><span>carpetas<br>abiertas</span></div>
+    </div>
+    <div class="folders">
+      <a class="folder" href="proyecto-mies.html" aria-label="Abrir proyecto Espacio Mies">
+        <img src="assets/scrap/folder-mies.png" alt="">
+        <span class="label"><span class="script">Espacio Mies</span><span class="mono">sitio web · comercio</span></span>
+      </a>
+      <a class="folder" href="proyecto-mva.html" aria-label="Abrir proyecto Nutrición MVA">
+        <img src="assets/scrap/folder-mva.png" alt="">
+        <span class="label"><span class="script">Nutrición MVA</span><span class="mono">turnos online · consultorio</span></span>
+      </a>
+      <a class="folder" href="proyecto-two-dots.html" aria-label="Abrir proyecto Two Dots">
+        <img src="assets/scrap/folder-dots.png" alt="">
+        <span class="label"><span class="script">Two Dots</span><span class="mono">juego · React y Prolog</span></span>
+      </a>
+      <a class="folder" href="proyecto-ski-free.html" aria-label="Abrir proyecto Ski Free">
+        <img src="assets/scrap/folder-skifree.png" alt="">
+        <span class="label"><span class="script">Ski Free</span><span class="mono">juego · Java</span></span>
+      </a>
+    </div>
+  </div>
+  <img class="pin" src="assets/scrap/chrome-star.png" alt="" style="width: 70px; right: 6%; top: 70px; transform: rotate(16deg)">
+  <img class="pin" src="assets/scrap/cat.png" alt="" style="width: 67px; left: 3%; bottom: 30px; transform: rotate(-8deg)">
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about leo">
+  <div class="about-book">
+    <div class="rings" aria-hidden="true"></div>
+    <div class="about-inner">
+      <div class="about-left">
+        <h2 class="script">About me.</h2>
+        <div class="bio">
+          <svg aria-hidden="true" width="30" height="86" viewBox="0 0 30 86"><path d="M9 64V14a6 6 0 0 1 12 0v58a10 10 0 0 1-20 0V22" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <p>Soy estudiante de Ingeniería en Sistemas de Información en Bahía Blanca.</p>
+          <p>Me gusta tomar un problema concreto, como dar turnos o mostrar un catálogo, y resolverlo con una web linda y simple de usar.</p>
+        </div>
+        <div class="pair">
+          <div class="dark"><div class="mono">busco</div><p>Mi primera experiencia laboral, o proyectos freelance donde pueda aportar responsabilidad y ganas de aprender.</p></div>
+          <div class="light"><div class="mono">aptitudes</div><p>Responsabilidad y puntualidad<br>Buena comunicación<br>Aprendo rápido</p></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div>
+          <h3>estudios</h3>
+          <div class="tag">[en curso]</div><b>Ingeniería en Sistemas de Información</b>
+          <div class="tag" style="margin-top: 10px">[secundario]</div><b>Colegio Presidente Sarmiento</b>
+          <div class="list" style="line-height: 1.45">Bachiller en Ciencias Sociales</div>
+        </div>
+        <div>
+          <h3>programo con</h3>
+          <div class="list">React y Next.js<br>TypeScript y JavaScript<br>Node.js y Express<br>Supabase<br>Prolog</div>
+        </div>
+        <div>
+          <h3>cursos</h3>
+          <div class="list" style="line-height: 1.6">Desarrollo de Aplicaciones Web 1 y 2<br>Amazon Web Services<br>Fundamentos de la Codificación</div>
+        </div>
+        <div>
+          <h3>también</h3>
+          <div class="list">Canva<br>Edición de fotos y video<br>Redes sociales<br>Herramientas de IA</div>
+        </div>
+        <div>
+          <h3>idiomas</h3>
+          <div class="list" style="line-height: 1.6">Español (nativo)<br>Inglés (básico)</div>
+        </div>
+        <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 75px; right: -20px; bottom: -40px; transform: rotate(10deg)">
+      </div>
+    </div>
+    <img class="pin" src="assets/scrap/eight-ball.png" alt="" style="width: 72px; right: -30px; top: -40px; transform: rotate(-10deg)">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="mono" style="color: var(--muted)">¿tenés un proyecto?</div>
+      <h2 class="script">Hablemos</h2>
+      <a class="mail" href="mailto:guadalupeapesteguia10@gmail.com">guadalupeapesteguia10@gmail.com</a>
+      <div class="actions" style="margin-top: 30px">
+        <a class="btn solid" href="mailto:guadalupeapesteguia10@gmail.com">Escribime</a>
+        <a class="btn" href="https://github.com/GuadalupeApesteguia" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <img class="sticker-10" src="assets/scrap/sticker-10.png" alt="Sticker de Moria Casán levantando la paleta con un 10" width="640" height="549">
+      <img class="pin" src="assets/scrap/saturn.png" alt="" style="width: 94px; right: -10px; top: -36px; transform: rotate(8deg)">
+    </div>
+  </div>
+  <div class="wrap footer-line mono"><span>Hecho por Guadalupe Apesteguia</span><span>Bahía Blanca, Argentina</span></div>
+</section>
+
+
+
+<script>
+  // binder rings
+  document.querySelectorAll('.rings').forEach(r => { for (let i = 0; i < 12; i++) r.insertAdjacentHTML('beforeend', '<div class="ring"></div>'); });
+
+</script>
+<script src="assets/anim.js"></script>
+</body>
+</html>

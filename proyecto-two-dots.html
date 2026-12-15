@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Dots, proyecto de Guadalupe Apesteguia</title>
+<meta name="description" content="Two Dots: Juego de puzzle en React y Prolog.">
+<link rel="icon" href="assets/g-ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/proyecto.css">
+<link rel="stylesheet" href="assets/anim.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mono back" href="index.html#proyectos">← volver al portfolio</a>
+  <span class="mono count">proyecto <img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n3.png" alt="3"> / 04</span>
+</header>
+
+<main>
+<section class="pad">
+  <div class="leather cover">
+    <div class="cover-text">
+      <div class="mono tag">[juego de puzzle]</div>
+      <h1 class="script xl">Two Dots</h1>
+      <p class="sub">Juego de puzzle en React y Prolog</p>
+      <div class="facts"><div class="fact"><div class="mono">tipo</div><div>Juego web</div></div><div class="fact"><div class="mono">contexto</div><div>Proyecto de la facultad, en equipo</div></div><div class="fact"><div class="mono">rol</div><div>Desarrollo front y lógica</div></div><div class="fact"><div class="mono">estado</div><div>Se juega en el navegador</div></div></div>
+      <div class="actions"><a class="btn light" href="juegos/two-dots/index.html">Jugar</a></div>
+    </div>
+    <div class="cover-art">
+      <div class="main-shot"><img src="assets/twodots-inicio.jpg" alt="Pantalla de inicio del juego Two Dots con el botón Jugar"><div class="mono-plain">#1e3a6e<br>Two Dots</div></div>
+      <svg aria-hidden="true" width="30" height="86" viewBox="0 0 30 86" class="clip"><path d="M9 64V14a6 6 0 0 1 12 0v58a10 10 0 0 1-20 0V22" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </div>
+    <img class="pin" src="assets/scrap/eight-ball.png" alt="" style="width: 80px; left: -22px; top: -30px; transform: rotate(-14deg)">
+    <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 92px; right: -18px; bottom: -36px; transform: rotate(12deg)">
+  </div>
+</section>
+
+<section class="pad">
+  <div class="sheet">
+    <div class="rings" aria-hidden="true"></div>
+    <div class="sheet-body">
+      <div class="two">
+        <div class="reto"><div class="mono">el desafío</div><p>Unir puntos del mismo color para eliminarlos y cumplir los objetivos de cada nivel, con gravedad, lazos cerrados y fichas especiales.</p></div>
+        <div class="sol"><svg aria-hidden="true" width="30" height="86" viewBox="0 0 30 86" class="clip"><path d="M9 64V14a6 6 0 0 1 12 0v58a10 10 0 0 1-20 0V22" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round"/></svg><div class="mono">la solución</div><p>La interfaz del tablero está hecha en React y toda la lógica del juego vive en Prolog.</p></div>
+      </div>
+      <h2 class="script grey">Qué hice</h2>
+      <div class="cards"><div class="card"><img src="assets/scrap/n1.png" alt="1" class="num"><h3>Tablero en React</h3><p>Conexión de puntos, pantalla de inicio, animaciones y sonidos.</p></div><div class="card"><img src="assets/scrap/n2.png" alt="2" class="num"><h3>Lógica en Prolog</h3><p>Gravedad, lazos cerrados, bombas, agua, obstáculos, anclas y caramelos.</p></div><div class="card"><img src="assets/scrap/n3.png" alt="3" class="num"><h3>Objetivos</h3><p>Metas por nivel y fin de partida, conectando React con Prolog vía Pengines.</p></div></div>
+      <div class="mono" style="margin-top: 40px">con qué</div>
+      <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prolog</span><span class="chip">Pengines</span></div>
+    </div>
+    <img class="pin" src="assets/scrap/cat.png" alt="" style="width: 84px; right: -20px; top: -40px; transform: rotate(8deg)">
+  </div>
+</section>
+
+<section class="pad screens">
+  <h2 class="script xl dim">Pantallas</h2>
+  <div class="shots"><figure class="screen"><div class="sq"><img src="assets/twodots-online.jpg" alt="Tablero del juego en la computadora, con los objetivos arriba"></div><figcaption class="mono">online</figcaption></figure><figure class="screen"><div class="sq phone"><img src="assets/twodots-movil.jpg" alt="El tablero en el celular"></div><figcaption class="mono">móvil</figcaption></figure></div>
+  <img class="pin" src="assets/scrap/bow.png" alt="" style="width: 96px; right: 3%; top: 20px; transform: rotate(10deg)">
+</section>
+
+<section class="pad">
+  <div class="leather palette-wrap">
+    <div class="palette">
+      <div class="pal-text">
+        <div class="pal-name">two dots</div>
+        <h2>Paleta de colores</h2>
+        <p>Los colores que definen la identidad visual del proyecto.</p>
+      </div>
+      <div class="swatches"><div class="swatch on-dark" style="background: #1e3a6e; transform: rotate(-2deg)"><span class="hex">#1e3a6e</span><span>Azul tablero</span></div><div class="swatch " style="background: #3fae6a; transform: rotate(1.5deg)"><span class="hex">#3fae6a</span><span>Verde punto</span></div><div class="swatch " style="background: #e9eef7; transform: rotate(-1deg)"><span class="hex">#e9eef7</span><span>Celeste claro</span></div><div class="swatch on-dark" style="background: #6e1218; transform: rotate(2deg)"><span class="hex">#6e1218</span><span>Bordó</span></div></div>
+    </div>
+    <img class="pin" src="assets/scrap/chrome-star.png" alt="" style="width: 78px; left: -16px; bottom: -28px; transform: rotate(-12deg)">
+  </div>
+</section>
+
+<section class="leo result">
+  <div class="result-card">
+    <div class="mono">el resultado</div>
+    <p class="script">Un juego donde la interfaz y las reglas hablan idiomas distintos, y se entienden.</p>
+    <img class="pin" src="assets/scrap/saturn.png" alt="" style="width: 96px; right: -32px; top: -42px; transform: rotate(10deg)">
+  </div>
+</section>
+
+<section class="next-sec">
+  <div class="next-wrap">
+    <div class="next-text">
+      <div class="mono">siguiente carpeta</div>
+      <h2 class="script xl">Ski Free</h2>
+      <div class="actions">
+        <a class="btn solid" href="proyecto-ski-free.html">Abrir proyecto</a>
+        <a class="btn" href="index.html#proyectos">Todos los proyectos</a>
+      </div>
+    </div>
+    <a class="next" href="proyecto-ski-free.html" aria-label="Abrir Ski Free">
+      <img src="assets/scrap/folder-skifree.png" alt="">
+      <span class="script">Ski Free</span>
+    </a>
+  </div>
+  <div class="foot mono"><span>Hecho por Guadalupe Apesteguia</span><a href="mailto:guadalupeapesteguia10@gmail.com">guadalupeapesteguia10@gmail.com</a></div>
+  <img class="pin" src="assets/scrap/balloon-dog.png" alt="" style="width: 96px; left: 3%; top: 24px; transform: rotate(-6deg)">
+</section>
+</main>
+<script>document.querySelectorAll('.rings').forEach(r => { for (let i = 0; i < 14; i++) r.insertAdjacentHTML('beforeend', '<div class="ring"></div>'); });</script>
+<script src="assets/anim.js"></script>
+</body>
+</html>
