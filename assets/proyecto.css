@@ -86,8 +86,7 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
 .next-wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px; align-items: center; justify-content: space-between; }
 .next-text { flex: 1 1 380px; min-width: 0; }
 .next-text h2 { margin-top: 6px; }
-.next { flex: 0 1 320px; position: relative; text-decoration: none; transition: transform .35s; }
-.next:hover { transform: translateY(-8px) rotate(-1deg); }
+.next { flex: 0 1 320px; position: relative; text-decoration: none; }
 .next span { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%) rotate(-2deg); background: var(--paper); padding: 10px 20px; box-shadow: 0 6px 14px rgba(0,0,0,.35); font-size: 30px; color: var(--ink); white-space: nowrap; }
 .foot { max-width: 1040px; margin: 60px auto 0; border-top: 1px solid #d0c9be; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .foot a { color: var(--muted); }
@@ -109,4 +108,3 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
   main { overflow-x: clip; }
   .sheet > .pin { width: 58px !important; top: -46px !important; right: 88px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .next { transition: none; } }

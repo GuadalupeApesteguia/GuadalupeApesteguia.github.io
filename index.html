@@ -42,8 +42,8 @@
   .rings { width: 56px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 30px 0; margin-left: -22px; flex: none; }
   .script { font-family: var(--script); font-weight: 400; }
 
-  .tab { text-decoration: none; writing-mode: vertical-rl; padding: 18px 10px; border: 0; border-radius: 0 10px 10px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--ink); box-shadow: 4px 4px 10px rgba(0,0,0,.25); cursor: pointer; transition: transform .25s; }
-  .tab:hover { transform: translateX(6px); color: inherit; }
+  .tab { text-decoration: none; writing-mode: vertical-rl; padding: 18px 10px; border: 0; border-radius: 0 10px 10px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--ink); box-shadow: 4px 4px 10px rgba(0,0,0,.25); cursor: pointer; }
+  .tab:hover { color: inherit; }
   .tab.t1 { background: var(--paper); } .tab.t2 { background: var(--sand); } .tab.t3 { background: var(--wine); color: var(--paper); } .tab.t4 { background: var(--ink); color: var(--paper); }
 
   /* HERO */
@@ -65,14 +65,6 @@
   .note .script { font-size: 31px; line-height: 1.05; margin-top: 6px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
   .side-tabs { position: absolute; right: -36px; top: 32px; display: flex; flex-direction: column; gap: 8px; }
 
-  /* INDEX */
-  .index { padding: 16px 24px 120px; }
-  .index-grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-  .index a { text-decoration: none; display: flex; align-items: center; gap: 16px; border-top: 1px solid #3a3632; padding-top: 22px; transition: transform .25s; }
-  .index a:hover { transform: translateY(-4px); }
-  .nums { display: flex; } .nums img { height: 56px; width: auto; }
-  .index .script { font-size: 36px; color: #e8e3db; }
-
   /* PROJECTS */
   .projects { position: relative; padding: 24px 24px 150px; }
   .wrap { max-width: 940px; margin: 0 auto; }
@@ -82,8 +74,7 @@
   .projects-head .count { display: flex; align-items: center; gap: 12px; color: #c9c3ba; }
   .projects-head .count img { height: 68px; width: auto; }
   .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-left: auto; margin-right: auto; gap: 32px; margin-top: 48px; align-items: end; }
-  .folder { display: block; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; position: relative; transition: transform .35s ease; }
-  .folder:hover, .folder:focus-visible { transform: translateY(-12px) rotate(-1.5deg); }
+  .folder { display: block; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; position: relative; }
   .folder > img { width: 100%; }
   .folder .label { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%) rotate(-2deg); background: var(--paper); padding: 10px 16px; min-width: 160px; box-shadow: 0 6px 14px rgba(0,0,0,.35); text-align: center; color: var(--ink); }
   .folder:nth-child(even) .label { transform: translateX(-50%) rotate(2deg); }
@@ -127,6 +118,8 @@
   @media (max-width: 760px) {
     .folders { grid-template-columns: minmax(0, 340px); justify-content: center; }
     .rings, .side-tabs { display: none; }
+    .about { overflow-x: clip; }
+    .projects > .pin[src*="chrome-star"] { width: 54px !important; top: 22px !important; right: 20px !important; }
     .hero-inner { padding: 0 20px; }
     .hero-sheet { padding: 32px 24px; }
     .hero-sheet p { font-size: 19px; }
@@ -173,15 +166,6 @@
     </nav>
   </div>
 </section>
-
-<!-- INDEX -->
-<nav class="index" aria-label="Índice">
-  <div class="index-grid">
-    <a href="#proyectos"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n1.png" alt="1"></span><span class="script">Proyectos</span></a>
-    <a href="#about"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n2.png" alt="2"></span><span class="script">Sobre mí</span></a>
-    <a href="#contacto"><span class="nums"><img src="assets/scrap/n0.png" alt="0"><img src="assets/scrap/n3.png" alt="3"></span><span class="script">Contacto</span></a>
-  </div>
-</nav>
 
 <!-- PROJECTS -->
 <section id="proyectos" class="projects">
@@ -261,6 +245,5 @@
   document.querySelectorAll('.rings').forEach(r => { for (let i = 0; i < 12; i++) r.insertAdjacentHTML('beforeend', '<div class="ring"></div>'); });
 
 </script>
-<script src="assets/anim.js"></script>
 </body>
 </html>
