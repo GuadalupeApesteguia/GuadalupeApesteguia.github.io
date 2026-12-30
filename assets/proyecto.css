@@ -36,9 +36,8 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
 .fact { border-top: 1px solid #5a4030; padding-top: 10px; font-size: 15px; }
 .fact .mono { color: #c9b59b; font-size: 11px; margin-bottom: 5px; }
 .cover-art { flex: 1 1 380px; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
-.main-shot { position: relative; width: 100%; max-width: 520px; background: var(--sand); padding: 14px; transform: rotate(-2deg); box-shadow: 0 16px 30px rgba(0,0,0,.35); }
-.main-shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #000; }
-.cover-art .clip { position: absolute; top: 0; right: 14%; z-index: 2; }
+.main-shot { width: 100%; max-width: 560px; border-radius: 10px; overflow: hidden; border: 1px solid #6b4d3a; box-shadow: 0 18px 36px rgba(0,0,0,.45); }
+.main-shot img { display: block; width: 100%; height: auto; }
 
 .sheet { position: relative; max-width: 1040px; margin: 0 auto; background: var(--paper); border-radius: 6px; display: flex; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
 .sheet-body { flex: 1 1 auto; min-width: 0; padding: 52px 48px 52px 24px; }

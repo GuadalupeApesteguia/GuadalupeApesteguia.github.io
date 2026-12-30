@@ -34,7 +34,7 @@
   .anim .folder:nth-child(even) { --giro: -6deg; }
   .anim .pin[data-entra].visto { animation: pegar .55s calc(.25s + var(--i, 0) * .12s) cubic-bezier(.3,.7,.3,1) backwards; }
   .anim .sticker-10[data-entra].visto { animation: cachetazo .8s .2s cubic-bezier(.3,.7,.3,1) backwards; }
-  .anim .main-shot[data-entra].visto { animation: soltar .95s .35s cubic-bezier(.25,.8,.3,1.1) backwards; }
+  .anim .main-shot[data-entra].visto { animation: subir .9s .35s cubic-bezier(.2,.7,.2,1) backwards; }
   .anim .swatch[data-entra].visto { animation: repartir .8s calc(var(--i, 0) * .1s) cubic-bezier(.25,.8,.3,1) backwards; }
   .anim h1.xl[data-entra].visto, .anim .cover-text h1[data-entra].visto { animation: escribir 1.3s .2s cubic-bezier(.45,.05,.35,1) backwards; }
 
