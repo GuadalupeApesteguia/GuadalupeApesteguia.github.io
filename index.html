@@ -56,13 +56,14 @@
   .hero-sheet h1 { margin: 0; font-size: clamp(84px, 11vw, 136px); line-height: .95; color: var(--graphite); }
   .hero-sheet p { margin: 14px 0 0; font-size: 18px; line-height: 1.5; max-width: 440px; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .hero-sheet .actions { margin-top: 48px; }
   .hero-side { flex: 1 1 220px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 24px; }
   .polaroid { position: relative; background: var(--paper-2); padding: 12px 12px 42px; width: 176px; transform: rotate(4deg); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
   .polaroid .g { height: 168px; background: #e9e7e3; display: grid; place-items: center; }
   .polaroid .g img { width: 62%; }
   .note { width: 190px; padding: 16px 18px 20px; transform: rotate(-3deg); box-shadow: 0 12px 24px rgba(0,0,0,.25); color: var(--paper-2); }
   .note .script { font-size: 31px; line-height: 1.05; margin-top: 6px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
-  .side-tabs { position: absolute; right: -36px; top: 90px; display: flex; flex-direction: column; gap: 8px; }
+  .side-tabs { position: absolute; right: -36px; top: 32px; display: flex; flex-direction: column; gap: 8px; }
 
   /* INDEX */
   .index { padding: 16px 24px 120px; }
@@ -158,23 +159,11 @@
         <div class="hero-sheet">
           <img class="pin" src="assets/scrap/eight-ball.png" alt="" style="width: 69px; top: -38px; right: 40px; transform: rotate(14deg)">
           <h1 class="script">Portfolio</h1>
-          <p>Hola, soy <strong>Guadalupe Apesteguia</strong>. Estudio Ingeniería en Sistemas de Información y hago webs lindas y simples de usar.</p>
           <div class="actions">
             <a class="btn solid" href="#proyectos">Ver proyectos</a>
             <a class="btn" href="#contacto">Escribime</a>
           </div>
         </div>
-      </div>
-      <div class="hero-side">
-        <div class="polaroid">
-          <img class="pin" src="assets/scrap/bow.png" alt="" style="width: 86px; top: -50px; left: 60px; transform: rotate(-8deg)">
-          <div class="g"><img src="assets/g-ink.png" alt="Logo: una G en caligrafía"></div>
-        </div>
-        <div class="note leo">
-          <div class="mono" style="font-size: 11px">nota</div>
-          <div class="script">problemas reales, webs simples</div>
-        </div>
-        <img class="pin" src="assets/scrap/cat.png" alt="" style="width: 81px; right: -8px; bottom: -40px; transform: rotate(6deg)">
       </div>
     </div>
     <nav class="side-tabs" aria-label="Secciones">
@@ -182,7 +171,6 @@
       <a class="tab t2" href="#about">sobre mí</a>
       <a class="tab t3" href="#contacto">contacto</a>
     </nav>
-    <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 94px; left: 14px; bottom: -48px; transform: rotate(-12deg)">
   </div>
 </section>
 
