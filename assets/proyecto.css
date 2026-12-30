@@ -106,5 +106,7 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
   .swatch { height: 140px; }
   .result-card { padding: 32px 24px; }
   .next-sec > .pin, .cover > .pin:first-of-type { display: none; }
+  main { overflow-x: clip; }
+  .sheet > .pin { width: 58px !important; top: -46px !important; right: 88px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .next { transition: none; } }
