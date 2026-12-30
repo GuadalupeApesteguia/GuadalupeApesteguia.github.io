@@ -100,7 +100,7 @@
   .bio svg { position: absolute; top: -26px; left: 40px; }
   .bio p { margin: 0; font-size: 16px; line-height: 1.6; } .bio p + p { margin-top: 14px; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .pair > div { padding: 22px; }
+  .pair > div { padding: 22px; min-height: 150px; }
   .pair .dark { background: var(--ink); color: var(--paper); }
   .pair .dark .mono { color: #c9c3ba; }
   .pair .light { background: var(--paper-2); border: 1px solid #d8d2c8; }
@@ -235,41 +235,12 @@
     <div class="about-inner">
       <div class="about-left">
         <h2 class="script">About me.</h2>
-        <div class="bio">
-          <svg aria-hidden="true" width="30" height="86" viewBox="0 0 30 86"><path d="M9 64V14a6 6 0 0 1 12 0v58a10 10 0 0 1-20 0V22" fill="none" stroke="#8f8f8f" stroke-width="3.5" stroke-linecap="round"/></svg>
-          <p>Soy estudiante de Ingeniería en Sistemas de Información en Bahía Blanca.</p>
-          <p>Me gusta tomar un problema concreto, como dar turnos o mostrar un catálogo, y resolverlo con una web linda y simple de usar.</p>
-        </div>
         <div class="pair">
-          <div class="dark"><div class="mono">busco</div><p>Mi primera experiencia laboral, o proyectos freelance donde pueda aportar responsabilidad y ganas de aprender.</p></div>
-          <div class="light"><div class="mono">aptitudes</div><p>Responsabilidad y puntualidad<br>Buena comunicación<br>Aprendo rápido</p></div>
+          <div class="dark"><div class="mono">busco</div></div>
+          <div class="light"><div class="mono">aptitudes</div></div>
         </div>
       </div>
-      <div class="about-right">
-        <div>
-          <h3>estudios</h3>
-          <div class="tag">[en curso]</div><b>Ingeniería en Sistemas de Información</b>
-          <div class="tag" style="margin-top: 10px">[secundario]</div><b>Colegio Presidente Sarmiento</b>
-          <div class="list" style="line-height: 1.45">Bachiller en Ciencias Sociales</div>
-        </div>
-        <div>
-          <h3>programo con</h3>
-          <div class="list">React y Next.js<br>TypeScript y JavaScript<br>Node.js y Express<br>Supabase<br>Prolog</div>
-        </div>
-        <div>
-          <h3>cursos</h3>
-          <div class="list" style="line-height: 1.6">Desarrollo de Aplicaciones Web 1 y 2<br>Amazon Web Services<br>Fundamentos de la Codificación</div>
-        </div>
-        <div>
-          <h3>también</h3>
-          <div class="list">Canva<br>Edición de fotos y video<br>Redes sociales<br>Herramientas de IA</div>
-        </div>
-        <div>
-          <h3>idiomas</h3>
-          <div class="list" style="line-height: 1.6">Español (nativo)<br>Inglés (básico)</div>
-        </div>
-        <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 75px; right: -20px; bottom: -40px; transform: rotate(10deg)">
-      </div>
+      <img class="pin" src="assets/scrap/star-girl.png" alt="" style="width: 75px; right: -20px; bottom: -40px; transform: rotate(10deg)">
     </div>
     <img class="pin" src="assets/scrap/eight-ball.png" alt="" style="width: 72px; right: -30px; top: -40px; transform: rotate(-10deg)">
   </div>
