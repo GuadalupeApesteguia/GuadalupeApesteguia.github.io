@@ -27,17 +27,16 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
 .bar .count img { height: 38px; width: auto; }
 
 .pad { padding: 0 24px 72px; position: relative; }
-.cover { max-width: 1040px; margin: 0 auto; padding: 52px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-.cover-text { flex: 999 1 400px; min-width: 0; color: var(--paper); }
-.cover .tag { color: #c9b59b; }
-.cover h1 { color: #e8e3db; margin-top: 8px; }
-.cover .sub { margin: 12px 0 0; font-size: 19px; line-height: 1.45; color: #e1d6c6; max-width: 460px; }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 30px; max-width: 480px; }
-.fact { border-top: 1px solid #5a4030; padding-top: 10px; font-size: 15px; }
+.cover { max-width: 1040px; margin: 0 auto; padding: 40px 44px 38px; color: var(--paper); }
+.cover-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cover-text { min-width: 0; }
+.cover h1 { color: #e8e3db; font-size: 112px; }
+.cover .sub { margin: 10px 0 0; font-size: 18px; line-height: 1.45; color: #e1d6c6; }
+.main-shot { margin-top: 30px; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 36px rgba(0,0,0,.45); }
+.main-shot img { width: 100%; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.fact { font-size: 15px; line-height: 1.4; }
 .fact .mono { color: #c9b59b; font-size: 11px; margin-bottom: 5px; }
-.cover-art { flex: 1 1 380px; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
-.main-shot { width: 100%; max-width: 560px; border-radius: 10px; overflow: hidden; border: 1px solid #6b4d3a; box-shadow: 0 18px 36px rgba(0,0,0,.45); }
-.main-shot img { display: block; width: 100%; height: auto; }
 
 .sheet { position: relative; max-width: 1040px; margin: 0 auto; background: var(--paper); border-radius: 6px; display: flex; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
 .sheet-body { flex: 1 1 auto; min-width: 0; padding: 52px 48px 52px 24px; }
@@ -93,7 +92,9 @@ a { color: var(--ink); } a:hover { color: var(--wine); }
 
 @media (max-width: 760px) {
   .xl { font-size: 72px; }
-  .cover { padding: 40px 24px; }
+  .cover { padding: 32px 20px 48px; }
+  .cover h1 { font-size: 64px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .shots { flex-direction: column; gap: 32px; }
   .screen { flex: none; width: 100%; }
   .screen.cel { width: 62%; margin: 0 auto; }
